@@ -12,7 +12,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const pieces=/(<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<(?:[^>"']|"[^"]*"|'[^']*')+>)/gi;
 const viFile=f=>f.replace(/\.html$/,'.vi.html');
 function clean(html){return html.replace(/<nav\b[^>]*data-locale-switcher[^>]*>[\s\S]*?<\/nav>/g,'').replace(/<(?:link|script)\b[^>]*data-bilingual[^>]*>(?:<\/script>)?/g,'').replace(/<meta\b[^>]*property="og:locale(?::alternate)?"[^>]*>\n?/g,'').replace(/\n+(?=<\/head>)/,'\n');}
-function controls(file,locale){return `<nav class="locale-switcher" data-locale-switcher aria-label="${locale==='vi'?'Ngôn ngữ':'Language'}"><a data-locale-link href="${viFile(file)}?lang=vi" lang="vi" hreflang="vi" aria-label="Tiếng Việt"${locale==='vi'?' aria-current="page"':''}>VI</a><a data-locale-link href="${file}?lang=en" lang="en" hreflang="en" aria-label="English"${locale==='en'?' aria-current="page"':''}>EN</a></nav>`;}
+function controls(file,locale){const enHref=file==='index.html'?'./':file;return `<nav class="locale-switcher" data-locale-switcher aria-label="${locale==='vi'?'Ngôn ngữ':'Language'}"><a data-locale-link href="${viFile(file)}" lang="vi" hreflang="vi" aria-label="Tiếng Việt"${locale==='vi'?' aria-current="page"':''}>VI</a><a data-locale-link href="${enHref}" lang="en" hreflang="en" aria-label="English"${locale==='en'?' aria-current="page"':''}>EN</a></nav>`;}
 function decorate(html,file,locale){
  const canonical=base+(locale==='vi'?viFile(file):file==='index.html'?'':file);
  html=html.replace(/<html\b[^>]*>/,tag=>tag.replace(/lang="[^"]*"/,'lang="'+locale+'"'));

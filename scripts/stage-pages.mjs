@@ -7,7 +7,7 @@ const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, '.deploy', 'public');
 const SOURCE_DIRS = ['assets', 'dist', 'portfolio'];
 const STATIC_FILES = ['404.html', 'robots.txt', '_headers', '_redirects'];
-const HTML_EXCLUDE = new Set(['index_patched.html']);
+const HTML_EXCLUDE = new Set(['index_patched.html', 'intro-review.html', 'motion-review.html']);
 const HTML_PROCESS_EXCLUDE = new Set(['404.html', 'index_patched.html', 'motion-review.html', 'intro-review.html']);
 const SITEMAP_EXCLUDE = new Set([
   '404.html',
@@ -312,7 +312,15 @@ const resolvePageUrlForFile = (siteUrl, htmlFileName, html) => {
 const generateRobotsTxt = async (siteUrl) => {
   const robotsPath = path.join(OUT_DIR, 'robots.txt');
   const sitemapUrl = new URL('sitemap.xml', siteUrl).href;
-  const content = `User-agent: *\nAllow: /\nSitemap: ${sitemapUrl}\n`;
+  const content = [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /portfolio/intro-review.html',
+    'Disallow: /portfolio/motion-review.html',
+    'Disallow: /portfolio/index_patched.html',
+    `Sitemap: ${sitemapUrl}`,
+    ''
+  ].join('\n');
   await fs.writeFile(robotsPath, content, 'utf8');
 };
 
