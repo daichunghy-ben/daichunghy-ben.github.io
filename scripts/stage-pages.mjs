@@ -351,6 +351,7 @@ const generateRobotsTxt = async (siteUrl) => {
     ''
   ].join('\n');
   await fs.writeFile(robotsPath, content, 'utf8');
+  await fs.writeFile(path.join(OUT_DIR, 'portfolio', 'robots.txt'), content, 'utf8');
 };
 
 const generateSitemapXml = async (siteUrl) => {
