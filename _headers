@@ -9,3 +9,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
+  Content-Signal: search=yes, ai-input=yes, ai-train=yes
+  Link: </portfolio/llms.txt>; rel="alternate"; type="text/plain"

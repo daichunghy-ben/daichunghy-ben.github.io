@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {buildLocales} from './build-locales.mjs';
+import {buildAiIndex, CONTENT_SIGNAL_POLICY} from './build-ai-index.mjs';
 import {injectSecurityMeta, inlineScriptHashes, scriptPolicy} from './security-policy.mjs';
 
 const ROOT = process.cwd();
@@ -312,12 +313,40 @@ const resolvePageUrlForFile = (siteUrl, htmlFileName, html) => {
 const generateRobotsTxt = async (siteUrl) => {
   const robotsPath = path.join(OUT_DIR, 'robots.txt');
   const sitemapUrl = new URL('sitemap.xml', siteUrl).href;
+  const llmsUrl = new URL('llms.txt', siteUrl).href;
+  const llmsFullUrl = new URL('llms-full.txt', siteUrl).href;
+  const aiCrawlers = [
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'GPTBot',
+    'ClaudeBot',
+    'Claude-SearchBot',
+    'Claude-User',
+    'PerplexityBot',
+    'Perplexity-User',
+    'Google-Extended',
+    'Applebot-Extended',
+    'Amazonbot'
+  ];
+  const aiBlocks = aiCrawlers.flatMap((agent) => [
+    `User-agent: ${agent}`,
+    `Content-Signal: ${CONTENT_SIGNAL_POLICY}`,
+    'Allow: /',
+    ''
+  ]);
   const content = [
+    `# AI Agent Index: ${llmsUrl}`,
+    `# Full Markdown Context: ${llmsFullUrl}`,
+    '# Content Signals Policy: https://contentsignals.org/',
+    '',
     'User-agent: *',
+    `Content-Signal: ${CONTENT_SIGNAL_POLICY}`,
     'Allow: /',
     'Disallow: /portfolio/intro-review.html',
     'Disallow: /portfolio/motion-review.html',
     'Disallow: /portfolio/index_patched.html',
+    '',
+    ...aiBlocks,
     `Sitemap: ${sitemapUrl}`,
     ''
   ].join('\n');
@@ -500,6 +529,7 @@ const main = async () => {
   }
 
   await applyMetadataForSiteUrl(siteUrl, legacyHosts);
+  await buildAiIndex({ outDir: OUT_DIR, siteUrl, sitemapExclude: SITEMAP_EXCLUDE });
   await applySecurityMetaToStagedHtml();
   await updateDeploySiteConfig(siteUrl);
   await generateRobotsTxt(siteUrl);

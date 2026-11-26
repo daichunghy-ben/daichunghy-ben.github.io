@@ -61,3 +61,51 @@ test('every staged HTML document, including nested pages and both 404s, has matc
     }
   }
 });
+
+test('Cloudflare middleware negotiates Accept: text/markdown when ASSETS is present', async () => {
+  const primary = 'https://daichunghy-ben.github.io/portfolio/';
+  let fetchedUrl = '';
+  const response = await onRequest({
+    request: new Request(`${primary}about.html`, { headers: { Accept: 'text/markdown, text/html;q=0.9' } }),
+    env: {
+      SITE_URL: primary,
+      ASSETS: {
+        fetch: async (req) => {
+          fetchedUrl = req.url;
+          return new Response('# Dai Chung Hy\n', { status: 200 });
+        }
+      }
+    },
+    next: () => assert.fail('expected markdown asset response')
+  });
+  assert.equal(fetchedUrl, `${primary}about.md`);
+  assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8');
+  assert.ok((response.headers.get('vary') || '').toLowerCase().includes('accept'));
+  assert.ok((response.headers.get('content-signal') || '').includes('ai-input=yes'));
+});
+
+test('staged SEO & AI Agent Index artifacts are complete and valid', async () => {
+  const root = path.resolve('.deploy/public');
+  const robots = await fs.readFile(path.join(root, 'robots.txt'), 'utf8');
+  assert.ok(robots.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes'));
+  assert.ok(robots.includes('OAI-SearchBot'));
+  assert.ok(robots.includes('ClaudeBot'));
+
+  for (const rel of ['llms.txt', 'portfolio/llms.txt', 'llms-full.txt', 'portfolio/llms-full.txt', 'portfolio/index.md', 'portfolio/about.md']) {
+    const body = await fs.readFile(path.join(root, rel), 'utf8');
+    assert.ok(body.length > 200, `Expected non-empty artifact: ${rel}`);
+  }
+
+  for (const rel of ['ai-index.json', 'portfolio/ai-index.json', '.well-known/ai-index.json']) {
+    const parsed = JSON.parse(await fs.readFile(path.join(root, rel), 'utf8'));
+    assert.equal(parsed.schema_version, '1.0');
+    assert.equal(parsed.documents.length, 32);
+    assert.equal(parsed.entity?.['@type'], 'Person');
+  }
+
+  const indexHtml = await fs.readFile(path.join(root, 'portfolio/index.html'), 'utf8');
+  assert.ok(indexHtml.includes('type="text/markdown"'));
+  assert.ok(indexHtml.includes('portfolio/llms.txt'));
+  assert.ok(indexHtml.includes('max-image-preview:large'));
+  assert.ok(indexHtml.includes('</span> <span class="accent">AI Consultant</span>'));
+});
