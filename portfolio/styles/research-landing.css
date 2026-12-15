@@ -288,3 +288,10 @@ button.preview-legend-row:hover,button.preview-legend-row[aria-pressed=true]{bac
  .library-study .preview-segments{grid-template-columns:1fr}.library-study .preview-donut{max-width:190px}.library-study .preview-legend{grid-template-columns:1fr 1fr;gap:2px 10px}.library-study .preview-legend-row{font-size:13px}.library-study .preview-donut-value strong{font-size:35px}
 }
 @media(prefers-reduced-motion:reduce){.research-landing *,.research-library *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.research-button:hover{translate:none}}
+
+/* Evidence cards: the first stop from the portfolio homepage. */
+.decision-cases{padding-top:12px;scroll-margin-block-start:24px}
+.decision-cases>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.decision-cases a{align-items:flex-start;line-height:1.55}
+.decision-cases a:focus-visible{outline:2px solid #087b75;outline-offset:3px}
+@media(max-width:880px){.decision-cases>div{grid-template-columns:1fr}}
