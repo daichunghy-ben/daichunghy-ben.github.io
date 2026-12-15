@@ -107,5 +107,5 @@ test('staged SEO & AI Agent Index artifacts are complete and valid', async () =>
   assert.ok(indexHtml.includes('type="text/markdown"'));
   assert.ok(indexHtml.includes('portfolio/llms.txt'));
   assert.ok(indexHtml.includes('max-image-preview:large'));
-  assert.ok(indexHtml.includes('</span> <span class="accent">AI Consultant</span>'));
+  assert.ok(indexHtml.includes('</span> <span class="accent">Finance &amp; AI</span>'));
 });
