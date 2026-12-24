@@ -1,1 +1,0 @@
-/Users/macos/Desktop/consulting_profile_hy.md

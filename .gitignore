@@ -4,3 +4,5 @@ node_modules/
 dist/
 venv/
 *.report.html
+output/
+tmp/
