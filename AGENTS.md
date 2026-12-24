@@ -1,5 +1,7 @@
 # Active Portfolio Workspace
 
+> **Moved.** The live site is https://daichunghy.github.io/portfolio/, built from `daichunghy/daichunghy.github.io`. Make site changes there. This repository only publishes redirects from the old address.
+
 This is the active website workspace for Chung Hy Dai's portfolio.
 
 - Edit this repo for the current site: `/Users/macos/Desktop/portfolio_hy_resources_github`.

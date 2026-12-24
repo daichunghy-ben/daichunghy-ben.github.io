@@ -37,6 +37,9 @@ jobs:
       - name: Check site and security regressions
         run: node --test scripts/local-http.test.mjs scripts/selected-work.test.mjs && npm run check:local && npm run check:security
 
+      - name: Point the old address at the new site
+        run: node scripts/redirect-old-site.mjs
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
