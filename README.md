@@ -1,5 +1,7 @@
 # Chung Hy Dai Portfolio
 
+> **Moved.** The live site is https://daichunghy.github.io/portfolio/, built from `daichunghy/daichunghy.github.io`. Make site changes there. This repository only publishes redirects from the old address.
+
 Active static portfolio workspace for market research, consumer insights, and applied analytics work.
 
 ## Current Site
